@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darts AI Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #videoPlayer {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .result-box {
+            background-color: #e0f7fa;
+            border: 1px solid #b2ebf2;
+            color: #00796b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="container mx-auto">
+        <div class="card p-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Análisis de Técnica de Dardos</h1>
+            <p class="text-gray-600 mb-6">Sube un video para analizar tu técnica con IA. (Simulado)</p>
+
+            <div class="mb-6 flex flex-col items-center">
+                <input type="file" id="videoInput" accept="video/*" class="hidden" onchange="loadVideo(event)">
+                <label for="videoInput" class="cursor-pointer bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full transition-colors duration-300 shadow-lg">
+                    <i class="fas fa-upload mr-2"></i> Subir Video
+                </label>
+            </div>
+
+            <video id="videoPlayer" controls class="mb-4 hidden"></video>
+
+            <button id="analyzeBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-full transition-colors duration-300 shadow-lg" onclick="analyzeVideo()" disabled>
+                <i class="fas fa-magic mr-2"></i> Analizar
+            </button>
+            
+            <div id="loading" class="mt-4 hidden">
+                <div class="flex items-center justify-center">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mr-3"></div>
+                    <p class="text-gray-600">Analizando video...</p>
+                </div>
+            </div>
+
+            <div id="result" class="result-box mt-4 hidden">
+                <h3 class="text-xl font-bold text-teal-800 mb-2">Resultados del Análisis (Simulado)</h3>
+                <p>Aquí se mostrarán los resultados detallados del análisis de tu técnica de lanzamiento. Por ejemplo: </p>
+                <ul class="list-disc list-inside mt-2 text-left">
+                    <li><i class="fas fa-check-circle text-green-500 mr-2"></i> **Postura:** Excelente estabilidad.</li>
+                    <li><i class="fas fa-check-circle text-green-500 mr-2"></i> **Agarre:** Correcto, firme y consistente.</li>
+                    <li><i class="fas fa-exclamation-triangle text-yellow-500 mr-2"></i> **Movimiento del brazo:** Ligero movimiento en el codo después de la liberación.</li>
+                    <li><i class="fas fa-check-circle text-green-500 mr-2"></i> **Liberación:** Suave y a tiempo.</li>
+                </ul>
+                <p class="text-xs text-gray-500 mt-4">Nota: Esta es una simulación de los resultados de un análisis por IA.</p>
+            </div>
+
+            <div id="error" class="result-box mt-4 hidden" style="background-color: #ffebee; border-color: #ffcdd2; color: #c62828;">
+                <p class="text-center">Hubo un error al cargar el video. Por favor, asegúrate de que es un archivo de video válido.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Referencias a elementos del DOM
+        const videoInput = document.getElementById('videoInput');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+        const errorBox = document.getElementById('error');
+
+        /**
+         * Carga el video seleccionado por el usuario en el reproductor.
+         * @param {Event} event El evento de cambio de archivo.
+         */
+        function loadVideo(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('video/')) {
+                const videoURL = URL.createObjectURL(file);
+                videoPlayer.src = videoURL;
+                videoPlayer.classList.remove('hidden');
+                analyzeBtn.disabled = false;
+                errorBox.classList.add('hidden');
+                result.classList.add('hidden');
+            } else {
+                // Muestra un mensaje de error si el archivo no es un video
+                videoPlayer.classList.add('hidden');
+                analyzeBtn.disabled = true;
+                errorBox.classList.remove('hidden');
+                result.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Simula un análisis de video con IA y muestra los resultados.
+         */
+        function analyzeVideo() {
+            // Oculta resultados anteriores y muestra el estado de carga
+            result.classList.add('hidden');
+            errorBox.classList.add('hidden');
+            loading.classList.remove('hidden');
+            analyzeBtn.disabled = true;
+
+            // Simula un retraso para el análisis
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                result.classList.remove('hidden');
+                analyzeBtn.disabled = false;
+            }, 3000); // 3 segundos de simulación de carga
+        }
+    </script>
+
+</body>
+</html>
